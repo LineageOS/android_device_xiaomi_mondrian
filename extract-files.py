@@ -13,6 +13,8 @@ sys.path.insert(
 from dolby_acdb import dolby_speaker_tuning_fixup
 
 from extract_utils.fixups_blob import (
+    BlobFixupCtx,
+    File,
     blob_fixup,
     blob_fixups_user_type,
 )
@@ -23,6 +25,12 @@ from extract_utils.main import (
     ExtractUtils,
     ExtractUtilsModule,
 )
+from extract_utils.tools import (
+    llvm_objdump_path,
+)
+from extract_utils.utils import (
+    run_cmd,
+)
 
 namespace_imports = [
     'device/xiaomi/sm8450-common',
@@ -31,6 +39,34 @@ namespace_imports = [
     'vendor/qcom/opensource/commonsys-intf/display',
     'vendor/xiaomi/sm8450-common',
 ]
+
+
+def blob_fixup_graphic_buffer_size(
+    ctx: BlobFixupCtx,
+    file: File,
+    file_path: str,
+    disassemble_symbols: [str],
+    *args,
+    **kwargs,
+):
+    for line in run_cmd(
+        [
+            llvm_objdump_path,
+            f'--disassemble-symbols={",".join(disassemble_symbols)}',
+            file_path,
+        ]
+    ).splitlines():
+        line = line.split(maxsplit=5)
+        if len(line) != 6:
+            continue
+
+        # The size of GraphicBuffer changed from 0x100 to 0xd30
+        offset, _, instruction, register, value, _ = line
+        if instruction == 'mov' and register[:-1] == 'w0' and value == '#0x100':
+            with open(file_path, 'rb+') as f:
+                f.seek(int(offset[:-1], 16))
+                f.write(b'\x00\xa6\x81\x52')  # AArch64 mov w0, #0xd30
+
 
 blob_fixups: blob_fixups_user_type = {
     'vendor/etc/acdbdata/waipio_mtp/Tutu_acdb_cal.acdb': dolby_speaker_tuning_fixup(),
@@ -63,6 +99,14 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libcamximageformatutils.so': blob_fixup().replace_needed(
         'vendor.qti.hardware.display.config-V2-ndk_platform.so',
         'vendor.qti.hardware.display.config-V2-ndk.so',
+    ),
+    'vendor/lib64/libcom.xiaomi.grallocutils.so': blob_fixup().call(
+        blob_fixup_graphic_buffer_size,
+        [
+            '_Z21allocateGraphicBufferjjim',
+            '_Z29createGraphicBufferFromHandlejjimjPK13native_handle',
+            '_ZN12GrallocUtils19createGrallocBufferEjjimjPK13native_handleP16GrallocBufHandle',
+        ],
     ),
     (
         'vendor/lib64/libMiVideoFilter.so',
