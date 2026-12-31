@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- A path similar to config_mainBuiltInDisplayCutout that describes a path larger than the
+         exact path of a outer display cutout. Must not be empty if config_protectedCameraId is
+         set. -->
+    <string translatable="false" name="config_frontBuiltInDisplayCutoutProtection">M 679,63 a 41,41 0 1 0 82,0 a 41,41 0 1 0 -82,0 Z</string>
+
+    <!-- ID for the camera of outer display that needs extra protection -->
+    <string translatable="false" name="config_protectedCameraId">1</string>
+
+    <!-- The properties of the face auth front camera for outer display in pixels -->
+    <integer-array name="config_face_auth_props">
+        <item>720</item>
+        <item>63</item>
+        <item>39</item>
+    </integer-array>
+</resources>
