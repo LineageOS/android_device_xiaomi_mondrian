@@ -20,6 +20,9 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/audio/resourcemanager_waipio_mtp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_cape/resourcemanager_waipio_mtp.xml \
     $(LOCAL_PATH)/audio/usecaseKvManager.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usecaseKvManager.xml
 
+# Camera
+$(call soong_config_set,camera,night_mode_indicator_cameras,0$(comma)1)
+
 # Overlay
 PRODUCT_PACKAGES += \
     ApertureResMondrian \
