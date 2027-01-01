@@ -70,6 +70,9 @@ def blob_fixup_graphic_buffer_size(
 
 blob_fixups: blob_fixups_user_type = {
     'vendor/etc/acdbdata/waipio_mtp/Tutu_acdb_cal.acdb': dolby_speaker_tuning_fixup(),
+    'vendor/etc/camera/camxoverridesettings.txt': blob_fixup().regex_replace(
+        'algoSDKEnabled=FALSE', 'algoSDKEnabled=TRUE'
+    ),
     (
         'vendor/etc/camera/mondrian_enhance_motiontuning.xml',
         'vendor/etc/camera/mondrian_motiontuning.xml',
@@ -77,6 +80,11 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/camera/pureView_parameter.xml': blob_fixup().regex_replace(
         r'=([0-9]+)>', r'="\1">'
     ),
+    'vendor/etc/camera/xiaomi/miviinfo.json': blob_fixup()
+    .regex_replace(
+        r'"AppList": (\[[^]]*\])', r'"mivi_app_whiteList": {"PackageName": \1}'
+    )
+    .regex_replace(r'com\.xiaomi\.camera\.sample', 'org.lineageos.camera.extensions'),
     (
         'vendor/bin/hw/vendor.qti.camera.provider@2.7-service_64',
         'vendor/lib64/camx.device@3.4-ext-impl.so',

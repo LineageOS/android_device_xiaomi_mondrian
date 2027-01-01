@@ -20,6 +20,13 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/audio/resourcemanager_waipio_mtp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_cape/resourcemanager_waipio_mtp.xml \
     $(LOCAL_PATH)/audio/usecaseKvManager.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usecaseKvManager.xml
 
+# Camera
+PRODUCT_PACKAGES += \
+    androidx.camera.extensions.impl.xiaomi
+
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.camerax.extensions.enabled=true
+
 # Overlay
 PRODUCT_PACKAGES += \
     ApertureResMondrian \
