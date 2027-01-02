@@ -145,6 +145,14 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/camx.provider@2.7-legacy.so',
         'vendor/lib64/com.qti.feature2.anchorsync.so',
     ): blob_fixup().replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+    # Keep the night tuning for other apps instead of switching to the raw HDR
+    # tuning (75 and 76), which does not exist for this device
+    'vendor/lib64/com.qti.feature2.generic.so': blob_fixup()
+    .sig_replace(
+        '69 09 80 52 21 5C 3D 91 88 0E 40 F9 E9 CF 00 B9',
+        '69 09 80 52 21 5C 3D 91 88 0E 40 F9 1F 20 03 D5',
+    )
+    .sig_replace('88 09 80 52 E8 CF 00 B9', '88 09 80 52 1F 20 03 D5'),
     (
         'vendor/lib64/hw/com.qti.chi.override.so',
         'vendor/lib64/libcamxcommonutils.so',
