@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d0759d_7f99ce6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2027-01-02T01:20:55Z",
+      "side": 1,
+      "message": "I had to set this as well:\n\n    \u003c!--  Flag to turn on the rendering of the above path or not  --\u003e\n    \u003cbool name\u003d\"config_enableDisplayCutoutProtection\"\u003etrue\u003c/bool\u003e\n\nBy the way, did you notice that if an app uses one rear camera, the ring no longer shows? It seems to be a fwb bug.",
+      "revId": "2a7f80d595b059c0861403cda12324aef00f2e27",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
