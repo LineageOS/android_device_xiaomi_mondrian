@@ -16,6 +16,24 @@
       "message": "I had to set this as well:\n\n    \u003c!--  Flag to turn on the rendering of the above path or not  --\u003e\n    \u003cbool name\u003d\"config_enableDisplayCutoutProtection\"\u003etrue\u003c/bool\u003e\n\nBy the way, did you notice that if an app uses one rear camera, the ring no longer shows? It seems to be a fwb bug.",
       "revId": "2a7f80d595b059c0861403cda12324aef00f2e27",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3eb2050_7b586d04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21290
+      },
+      "writtenOn": "2027-01-02T12:34:44Z",
+      "side": 1,
+      "message": "I did set this in sm8450-common. I fixed the fw bug already and submitted it to AOSP: https://android-review.googlesource.com/c/platform/frameworks/base/+/4539203",
+      "parentUuid": "96d0759d_7f99ce6b",
+      "revId": "2a7f80d595b059c0861403cda12324aef00f2e27",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
